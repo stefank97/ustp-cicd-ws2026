@@ -1,3 +1,7 @@
+[![Build](https://github.com/stefank97/ustp-cicd-ws2026/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/stefank97/ustp-cicd-ws2026/actions/workflows/build.yml)
+[![Publish](https://github.com/stefank97/ustp-cicd-ws2026/actions/workflows/publish.yml/badge.svg)](https://github.com/stefank97/ustp-cicd-ws2026/actions/workflows/publish.yml)
+[![Release](https://github.com/stefank97/ustp-cicd-ws2026/actions/workflows/release.yml/badge.svg)](https://github.com/stefank97/ustp-cicd-ws2026/actions/workflows/release.yml)
+
 # Github Pages
 Link to Github Pages: https://stefank97.github.io/ustp-cicd-ws2026/
 
