@@ -1,0 +1,25 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": ["node_modules/**", "dist/**", "coverage/**", "test-results/**"],
+  "words": [
+    "vscode",
+    "vite",
+    "vitest",
+    "typescript",
+    "tetris",
+    "npm",
+    "npx",
+    "ustp",
+    "cicd",
+    "stefank",
+    "dependabot",
+    "codeowners",
+    "tsconfig",
+    "lcov",
+    "jsdom",
+    "repo",
+    "devcontainer",
+    "vectorblocks"
+  ]
+}
