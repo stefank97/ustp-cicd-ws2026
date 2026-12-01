@@ -1,3 +1,6 @@
+# Github Pages
+Link to Github Pages: https://stefank97.github.io/ustp-cicd-ws2026/
+
 # Vector Blocks
 
 A polished, browser-playable Tetris game built with TypeScript. Stack pieces, clear lines, and see how long you can keep the board alive.
