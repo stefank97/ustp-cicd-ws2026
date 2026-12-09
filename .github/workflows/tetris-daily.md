@@ -1,8 +1,7 @@
 ---
 description: Erweitert das Tetris-Spiel täglich um 1–2 neue Features und öffnet dafür einen Pull Request.
 on:
-  schedule:
-    - cron: "0 6 * * *"   # täglich 06:00 UTC
+  schedule: daily
   workflow_dispatch:       # manuell startbar (Actions-Tab oder `gh aw run tetris-daily`)
 permissions:
   contents: read
