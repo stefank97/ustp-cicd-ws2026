@@ -7,7 +7,9 @@ permissions:
   contents: read
   issues: read
   pull-requests: read
-engine: copilot
+engine:
+  id: copilot
+  model-routing: false
 timeout-minutes: 30
 tools:
   github:
