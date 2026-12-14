@@ -22,6 +22,10 @@ safe-outputs:
     title-prefix: "[tetris-daily] "
     labels: [automation, enhancement]
     draft: false
+network:
+  allowed:
+    - defaults
+    - node
 ---
 
 # Tägliche Tetris-Weiterentwicklung
