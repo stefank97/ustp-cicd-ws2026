@@ -2,15 +2,58 @@
 
 :root {
   font-family: 'Space Grotesk', sans-serif;
-  color: #eff2f8;
-  background: #090b12;
+  color: #3b2c1a;
+  background: #f6ecd2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --muted: #788195;
-  --line: rgba(165, 181, 211, .13);
+  --muted: #a08c6b;
+  --line: #bfa76a;
   --mono: 'DM Mono', monospace;
+  --rune: 'UnifrakturCook', cursive;
+  --parchment: #f6ecd2;
+  --stone: #d2c2a0;
+  --gold: #bfa76a;
+  --earth: #8b6f3a;
 }
+
+body {
+  background: radial-gradient(ellipse at 49% 49%, #f6ecd2 0, #e2d3b3 37%, #bfa76a 75%);
+  color: #3b2c1a;
+}
+
+.topbar, .board-frame, .side-panel, .mini-panel, .controls-card {
+  background: var(--parchment);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 16px #bfa76a33, 0 0 0 #0000;
+}
+
+h1, .overlay-title, .brand, .panel-label, .stat-label, .mini-heading, .mini-hint, .board-topline, .board-footer, .control-row, .page-footer, .text-button {
+  font-family: var(--rune), var(--mono), serif;
+  letter-spacing: 0.04em;
+}
+
+.brand-mark i, .footer-dot, .live-dot {
+  background: var(--gold) !important;
+  box-shadow: 0 0 10px #bfa76a99;
+}
+
+.overlay-card {
+  background: var(--stone);
+  border: 2px solid var(--earth);
+  color: #3b2c1a;
+}
+
+.primary-button {
+  background: var(--gold);
+  color: #3b2c1a;
+  border: 1px solid var(--earth);
+}
+
+.primary-button:hover {
+  background: #e2d3b3;
+}
+
 
 * { box-sizing: border-box; }
 body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 49% 49%, #151b2a 0, #0d111a 37%, #090b12 75%); }

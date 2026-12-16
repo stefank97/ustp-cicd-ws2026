@@ -133,7 +133,7 @@ function finishGame(): void {
   gameOver = true;
   best = Math.max(best, score);
   try { localStorage.setItem('vector-blocks-best', String(best)); } catch { /* Storage can be unavailable in private browsing. */ }
-  showOverlay('RUN COMPLETE', 'That was a good one.', 'Every great run starts with another.', 'PLAY AGAIN', restart);
+  showOverlay('REISE BEENDET', 'Die Gemeinschaft ruht.', 'Doch das Abenteuer geht weiter. Wage einen neuen Versuch!', 'NOCHMALS WAGEN', restart);
   updateStats();
 }
 
@@ -160,12 +160,13 @@ function showOverlay(kicker: string, title: string, copy: string, buttonText: st
   overlayButton.innerHTML = `${buttonText} <span>→</span>`;
   overlayButton.onclick = action;
   overlay.hidden = false;
+  overlayTitle.style.fontFamily = "var(--rune), var(--mono), serif";
 }
 
 function togglePause(): void {
   if (gameOver) return;
   paused = !paused;
-  if (paused) showOverlay('TAKE A MOMENT', 'Take a breath.', 'Your stack will be right here.', 'RESUME GAME', togglePause);
+  if (paused) showOverlay('RUHEPAUSE', 'Raste am Wegesrand.', 'Deine Steine warten auf dich.', 'WEITERSPIELEN', togglePause);
   else overlay.hidden = true;
   lastDrop = performance.now();
 }
