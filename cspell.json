@@ -1,11 +1,12 @@
 {
   "version": "0.2",
   "language": "en",
+  "import": ["@cspell/dict-de-de/cspell-ext.json"],
   "ignorePaths": ["node_modules/**", "dist/**", "coverage/**", "test-results/**"],
   "overrides": [
     {
       "filename": "ROADMAP.md",
-      "language": "en,de"
+      "language": "en,de-de"
     }
   ],
   "words": [
@@ -26,6 +27,9 @@
     "jsdom",
     "repo",
     "devcontainer",
-    "vectorblocks"
+    "vectorblocks",
+    "tetrominos",
+    "Zwergenstein",
+    "Elbensilber"
   ]
 }
