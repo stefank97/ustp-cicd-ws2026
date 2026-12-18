@@ -8,9 +8,15 @@ import {
 
 const CELL = 30;
 
+// Herr der Ringe: Farben passend zu den Motiven
 const COLORS: Record<PieceType, [string, string]> = {
-  I: ['#39d8ef', '#1199c4'], O: ['#ffd166', '#e89a35'], T: ['#b78aff', '#8053d6'],
-  S: ['#63e6a4', '#28aa78'], Z: ['#ff6b85', '#d83c65'], J: ['#5b9cff', '#3864d8'], L: ['#ffad61', '#e5773b'],
+  I: ['#d6e7ef', '#b7c9d6'], // Elbensilber: silbrig-blau
+  O: ['#e7cfa3', '#b89c5a'], // Hobbit-Holz: warmes Holz
+  T: ['#b78aff', '#8053d6'], // Zauberer-Amethyst: magisch-violett
+  S: ['#7edc8a', '#3e7d4c'], // Waldläufer-Blatt: grün
+  Z: ['#b84c3a', '#7a1e13'], // Ork-Eisen: rostrot
+  J: ['#5b9cff', '#3864d8'], // Zwergenstein: steinblau
+  L: ['#ffe08a', '#bfa13a'], // Rohan-Gold: goldgelb
 };
 
 function getElement<T extends Element>(selector: string): T {
@@ -236,6 +242,8 @@ function drawBoard(): void {
   }
 }
 
+import { PIECE_LORE } from './game';
+
 function drawPreview(ctx: CanvasRenderingContext2D, types: (PieceType | null)[], slots: number): void {
   const width = ctx.canvas.width;
   const height = ctx.canvas.height;
@@ -255,6 +263,11 @@ function drawPreview(ctx: CanvasRenderingContext2D, types: (PieceType | null)[],
     matrix.forEach((row, y) => row.forEach((value, x) => {
       if (value) paintBlock(ctx, type, startX + x * tile, startY + y * tile, tile);
     }));
+    // Fantasy-Lore-Label unter jedem Stein
+    ctx.font = '9px var(--rune), var(--mono), serif';
+    ctx.fillStyle = '#bfa76a';
+    ctx.textAlign = 'center';
+    ctx.fillText(PIECE_LORE[type], width / 2, startY + shapeHeight + 13);
     if (index > 0) {
       ctx.strokeStyle = 'rgba(145, 163, 194, 0.09)';
       ctx.beginPath(); ctx.moveTo(14, index * slotHeight); ctx.lineTo(width - 14, index * slotHeight); ctx.stroke();

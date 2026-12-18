@@ -3,10 +3,22 @@
 export const COLUMNS = 10;
 export const ROWS = 20;
 
+// Herr der Ringe: Tetrominos als Völker/Motive
 export type PieceType = 'I' | 'O' | 'T' | 'S' | 'Z' | 'J' | 'L';
 export type Matrix = number[][];
 export type Piece = { type: PieceType; matrix: Matrix; x: number; y: number };
 export type Board = (PieceType | null)[][];
+
+// Mapping der Tetrominos auf Mittelerde-Völker/Motive
+export const PIECE_LORE: Record<PieceType, string> = {
+  I: 'Elbensilber',    // elegant, gerade, silbrig
+  O: 'Hobbit-Holz',    // kompakt, freundlich, warm
+  T: 'Zauberer-Amethyst', // magisch, zentral, violett
+  S: 'Waldläufer-Blatt',  // grün, geschwungen
+  Z: 'Ork-Eisen',      // rot, wild, gezackt
+  J: 'Zwergenstein',   // robust, blau, kantig
+  L: 'Rohan-Gold',     // golden, stolz, aufrecht
+};
 
 export const SHAPES: Record<PieceType, Matrix> = {
   I: [[1, 1, 1, 1]],

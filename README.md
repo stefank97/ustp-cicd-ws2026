@@ -35,4 +35,14 @@ npm run preview
 | Pause / resume | P (or Escape) |
 | Restart after game over | Enter |
 
-On small screens, use the touch controls below the board. The game includes a seven-piece randomizer, a ghost piece, a hold slot, a five-piece preview, level progression, and a locally saved high score.
+### Herr-der-Ringe-Tetrominos
+Jeder Stein steht für ein Volk oder Motiv Mittelerdes und wird im Vorschaufenster mit Namen angezeigt:
+- I: Elbensilber
+- O: Hobbit-Holz
+- T: Zauberer-Amethyst
+- S: Waldläufer-Blatt
+- Z: Ork-Eisen
+- J: Zwergenstein
+- L: Rohan-Gold
+
+Auf kleinen Bildschirmen nutze die Touch-Steuerung. Das Spiel bietet einen Sieben-Stein-Randomizer, Ghost-Piece, Hold-Slot, Vorschau, Level-Fortschritt und lokalen Highscore.
