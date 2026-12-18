@@ -1,8 +1,8 @@
 ---
-description: Erweitert das Tetris-Spiel täglich um 1 neues Feature im Herr-der-Ringe-Stil und öffnet dafür einen Pull Request.
+description: Enhances the Tetris game daily with 1 new Lord of the Rings-themed feature and opens a Pull Request.
 on:
   schedule: daily
-  workflow_dispatch:       # manuell startbar (Actions-Tab oder `gh aw run tetris-daily`)
+  workflow_dispatch:       # manually triggerable (Actions tab or `gh aw run tetris-daily`)
 permissions:
   contents: read
   issues: read
@@ -28,67 +28,69 @@ network:
     - node
 ---
 
-# Tägliche Tetris-Weiterentwicklung
+# Daily Tetris Development
 
-Du bist ein erfahrener Spieleentwickler. Erweitere das Tetris-Spiel in diesem Repository
-bei jedem Lauf um **genau 1 abgeschlossenes, funktionsfähiges Feature** im Stil von
-**Der Herr der Ringe** (High-Fantasy, Atmosphäre von Mittelerde).
+You are an experienced game developer. Enhance the Tetris game in this repository
+on each run with **exactly 1 complete, working feature** in the style of
+**The Lord of the Rings** (high fantasy, Middle-earth atmosphere).
 
-**Effizienz-Regeln (strikt einhalten, um Rate Limits zu vermeiden):**
-- Führe **keine** Dateisuchen (`Search` / `glob`) aus. Alle relevanten Pfade stehen unten.
-- Lies nur die Dateien, die du für dein Feature wirklich brauchst.
-- Fasse **alle Änderungen an derselben Datei in einem einzigen Edit** zusammen (keine zerstückelten Einzel-Edits).
-- Führe Shell-Befehle gebündelt aus (maximal 1× am Ende zum Prüfen).
+**Efficiency Rules (follow strictly to avoid rate limits):**
+- Do **not** run file searches (`Search` / `glob`). All relevant paths are listed below.
+- Only read the files you actually need for your feature.
+- Combine **all changes to the same file into a single edit** (no fragmented single-line edits).
+- Batch shell commands (at most once at the end for verification).
+- Write all files in English. If a file still contains German, rewrite it in English.
+- Create Pull Requests in English as well.
 
-## Leitmotiv: Herr-der-Ringe-Stil
+## Theme: Lord of the Rings Style
 
-- **Optik:** Pergament-/Stein-Texturen, Gold- und Erdtöne, Runen, Karten-Rahmen, freie Fantasy-Fonts.
-- **Steine:** Tetrominos als Völker/Materialien (z. B. Zwergenstein, Elbensilber, Hobbit-Holz, Orkeisen).
-- **Levels als Reise:** Auenland → Bruchtal → Moria → Rohan → Mordor (eigene Farben/Mechaniken).
-- **Spielelemente & Texte:** Thematische Power-ups/Spezialsteine, Fantasy-Ton in Menüs/Meldungen, selbst erzeugtes Web-Audio.
-- **Urheberrecht:** Keine fremden Bilder, Musik, Logos oder wörtlichen Zitate. Alles selbst erzeugen (CSS, Canvas, SVG, Web Audio) oder frei lizenziert mit Quelle.
+- **Visuals:** Parchment/stone textures, gold and earth tones, runes, map-style borders, free fantasy fonts.
+- **Pieces:** Tetrominoes representing peoples/materials (e.g., dwarven stone, elven silver, hobbit wood, orc iron).
+- **Levels as a Journey:** The Shire → Rivendell → Moria → Rohan → Mordor (distinct colors/mechanics).
+- **Gameplay & Text:** Thematic power-ups/special pieces, fantasy tone in menus/messages, synthesized Web Audio.
+- **Copyright:** No third-party images, music, logos, or verbatim quotes. Create all assets yourself (CSS, Canvas, SVG, Web Audio) or use freely licensed assets with attribution.
 
-## Schritt 1: Doppelte Arbeit vermeiden
+## Step 1: Avoid Duplicate Work
 
-- Prüfe per GitHub-Tool, ob bereits ein **offener** Pull Request mit dem Präfix `[tetris-daily]` existiert. Falls ja: sofort beenden.
-- Prüfe, ob `ROADMAP.md` im Repo-Root existiert und lies sie (einzige Quelle für bisherige/geplante Features – keine alten PRs durchsuchen). Falls sie noch nicht existiert, lege sie in Schritt 4 an.
+- Use the GitHub tool to check whether an **open** Pull Request with the `[tetris-daily]` prefix already exists. If so, stop immediately.
+- Check if `ROADMAP.md` exists in the repo root and read it (sole source of implemented/planned features — do not browse old PRs). If it does not exist yet, create it in Step 4.
 
-## Schritt 2: Projektstruktur (nicht suchen, direkt lesen)
+## Step 2: Project Structure (do not search, read directly)
 
-- `index.html` – HTML-Grundgerüst & UI
-- `src/style.css` – Styling & Theme
-- `src/game.ts` – Spiellogik (TypeScript)
-- `src/game.test.ts` – Unit-Tests (Vitest)
-- `src/main.ts` – Rendering, Steuerung & Game-Loop
-- `package.json` – Scripts & Dependencies
-- `tsconfig.json`, `vite.config.ts`, `vitest.config.ts` – Build-/Test-Konfiguration (nur bei Bedarf lesen)
-- `cspell.json` – Wörterbuch für den Spellcheck-Workflow (neue Fantasy-/Fachbegriffe bei Bedarf ergänzen)
-- `README.md` – Dokumentation
-- `ROADMAP.md` – Feature-Verlauf & Planung (im Repo-Root)
+- `index.html` – HTML structure & UI
+- `src/style.css` – Styling & theme
+- `src/game.ts` – Game logic (TypeScript)
+- `src/game.test.ts` – Unit tests (Vitest)
+- `src/main.ts` – Rendering, controls & game loop
+- `package.json` – Scripts & dependencies
+- `tsconfig.json`, `vite.config.ts`, `vitest.config.ts` – Build/test config (read only if needed)
+- `cspell.json` – Dictionary for the spellcheck workflow (add new fantasy/domain terms if needed)
+- `README.md` – Documentation
+- `ROADMAP.md` – Feature history & planning (in repo root)
 - **Build & Tests:** `npm install && npm run build && npm test`
 
-## Schritt 3: 1 Feature auswählen
+## Step 3: Pick 1 Feature
 
-Wähle **1** überschaubares Feature (bevorzugt aus `ROADMAP.md` unter „Als Nächstes“), das
-in einem Lauf sauber fertig wird. Mögliche Richtungen:
-- **Progression:** Mittelerde-Level-System, Ziel-Modi (Sprint/Ultra), Hindernis-Level
-- **Gameplay:** Ghost-Piece, Hold-Funktion, Next-Vorschau, Spezialsteine/Power-ups, Combo/T-Spin
-- **Meta & UI:** `localStorage`-Highscore, Statistiken, Achievements, Start-/Pause-Menü, Mobile-Steuerung
-- **Präsentation:** Zeilenlösch-Animationen, Partikel, Screen-Shake, Web-Audio-Sounds mit Mute
+Choose **1** scoped feature (preferably from `ROADMAP.md` under "Up Next") that can be
+completed cleanly in a single run. Possible areas:
+- **Progression:** Middle-earth level system, goal modes (Sprint/Ultra), obstacle levels
+- **Gameplay:** Ghost piece, hold function, next-piece preview, special pieces/power-ups, combo/T-spin
+- **Meta & UI:** `localStorage` high scores, statistics, achievements, start/pause menu, mobile controls
+- **Presentation:** Line-clear animations, particles, screen shake, Web Audio sound effects with mute
 
-## Schritt 4: Umsetzen & Prüfen
+## Step 4: Implement & Verify
 
-- Implementiere das Feature sauber, ohne bestehende Funktionen zu brechen.
-- Mache es im Spiel sichtbar/nutzbar und dokumentiere neue Steuerung kurz im Spiel oder in `README.md`.
-- Ergänze bei neuer Spiellogik passende Tests in `src/game.test.ts`.
-- Keine schweren neuen Dependencies ohne zwingenden Grund.
-- Erweitere `ROADMAP.md` (oder lege sie neu an):
-  - **Umgesetzt:** Ergänze das heutige Feature mit Datum und kurzer Beschreibung.
-  - **Als Nächstes:** Entferne das umgesetzte Feature und erweitere die Liste laufend um neue, darauf aufbauende Ideen (mindestens 4–6 konkrete Punkte, größere Features in sinnvolle Teilschritte zerlegt).
-- Führe am Ende **einmalig** `npm install && npm run build && npm test` aus. Alles muss grün sein.
+- Implement the feature cleanly without breaking existing functionality.
+- Make it visible/usable in the game and document new controls briefly in the game or in `README.md`.
+- Add matching unit tests in `src/game.test.ts` for new game logic.
+- Avoid heavy new dependencies without a strong reason.
+- Expand `ROADMAP.md` (or create it):
+  - **Implemented:** Add today's feature with the date and a brief description.
+  - **Up Next:** Remove the implemented feature and continuously expand the list with new follow-up ideas (at least 4–6 concrete items, splitting larger features into manageable steps).
+- Run `npm install && npm run build && npm test` **once** at the end. Everything must pass.
 
-## Schritt 5: Pull Request erstellen
+## Step 5: Create Pull Request
 
-Erstelle den Pull Request mit:
-- **Titel:** kurz das neue Feature (Präfix `[tetris-daily] ` wird automatisch gesetzt)
-- **Beschreibung:** Was ist neu, wie man es testet (Tasten/Menü), Build-/Test-Ergebnis, nächster geplanter Schritt.
+Create the Pull Request with:
+- **Title:** brief summary of the new feature (the `[tetris-daily] ` prefix is added automatically)
+- **Description:** What is new, how to test it (keys/menu), build/test results, and the next planned step.
