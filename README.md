@@ -45,4 +45,7 @@ Jeder Stein steht für ein Volk oder Motiv Mittelerdes und wird im Vorschaufenst
 - J: Zwergenstein
 - L: Rohan-Gold
 
+### Hintergrundgrafik
+Das Spielfeld ist nun auf einer stilisierten Pergamentkarte von Mittelerde platziert (SVG-Grafik, keine Fremdassets). Die Karte ist dezent und stört das Spielgeschehen nicht.
+
 Auf kleinen Bildschirmen nutze die Touch-Steuerung. Das Spiel bietet einen Sieben-Stein-Randomizer, Ghost-Piece, Hold-Slot, Vorschau, Level-Fortschritt und lokalen Highscore.
