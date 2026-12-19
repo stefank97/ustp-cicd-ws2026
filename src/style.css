@@ -22,6 +22,24 @@ body {
   color: #3b2c1a;
 }
 
+/* Middle-earth map parchment background */
+.app-shell {
+  position: relative;
+  z-index: 0;
+}
+
+.app-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.38;
+  pointer-events: none;
+  background: url('data:image/svg+xml;utf8,<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="1440" height="900" rx="48" fill="%23f6ecd2"/><path d="M60 80 Q120 40 240 90 T480 80 T720 120 T960 80 T1200 100 T1380 60" stroke="%238b6f3a" stroke-width="2.5" fill="none"/><path d="M80 820 Q200 860 400 830 T800 870 T1200 850 T1360 880" stroke="%238b6f3a" stroke-width="2.5" fill="none"/><ellipse cx="320" cy="220" rx="70" ry="28" fill="%23e2d3b3" fill-opacity="0.7"/><ellipse cx="1120" cy="700" rx="90" ry="36" fill="%23e2d3b3" fill-opacity="0.7"/><text x="720" y="450" text-anchor="middle" font-size="54" font-family="UnifrakturCook, serif" fill="%23bfa76a" opacity="0.18">Mittelerde</text></svg>') center/cover no-repeat;
+  box-shadow: 0 0 0 12px #bfa76a22 inset, 0 0 80px #bfa76a33 inset;
+  border-radius: 48px;
+}
+
 .topbar, .board-frame, .side-panel, .mini-panel, .controls-card {
   background: var(--parchment);
   border: 2px solid var(--gold);
