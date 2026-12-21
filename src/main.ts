@@ -123,14 +123,36 @@ function hardDrop(): void {
   lockPiece();
 }
 
+// --- Runic Animation ---
+const runeRows: { y: number, runes: string[], alpha: number, t: number }[] = [];
+const RUNE_CHARS = [
+  'ᚠ','ᚢ','ᚦ','ᚨ','ᚱ','ᚲ','ᚷ','ᚹ','ᚺ','ᚾ','ᛁ','ᛃ','ᛇ','ᛈ','ᛉ','ᛋ','ᛏ','ᛒ','ᛖ','ᛗ','ᛚ','ᛜ','ᛟ','ᛞ','ᚪ','ᚫ','ᚣ','ᛡ','ᛠ'
+];
+function randomRunes(length: number): string[] {
+  return Array.from({length}, () => RUNE_CHARS[Math.floor(Math.random()*RUNE_CHARS.length)]);
+}
+
 function lockPiece(): void {
-  const result = clearLines(mergePiece(board, active));
-  board = result.board;
-  if (result.cleared > 0) {
-    score += scoreForLines(result.cleared, level);
-    lines += result.cleared;
+  const merged = mergePiece(board, active);
+  const { board: clearedBoard, cleared } = clearLines(merged);
+  // Detect cleared rows for animation
+  if (cleared > 0) {
+    for (let y = 0; y < ROWS; y++) {
+      // If row was full in merged but is now empty in clearedBoard, animate
+      if (merged[y].every(cell => cell !== null) && clearedBoard[y].every(cell => cell === null)) {
+        runeRows.push({
+          y,
+          runes: randomRunes(COLUMNS),
+          alpha: 1,
+          t: 0
+        });
+      }
+    }
+    score += scoreForLines(cleared, level);
+    lines += cleared;
     level = levelForLines(lines);
   }
+  board = clearedBoard;
   updateStats();
   spawnNext();
 }
@@ -225,6 +247,26 @@ function drawBoard(): void {
   }
 
   board.forEach((row, y) => row.forEach((type, x) => { if (type) paintBlock(context, type, x * CELL, y * CELL, CELL); }));
+
+  // --- Runic Animation ---
+  for (let i = runeRows.length - 1; i >= 0; i--) {
+    const row = runeRows[i];
+    row.t += 1/60;
+    row.alpha = Math.max(0, 1 - row.t / 0.7);
+    if (row.alpha <= 0) { runeRows.splice(i, 1); continue; }
+    context.save();
+    context.globalAlpha = row.alpha;
+    context.font = 'bold 23px UnifrakturCook, serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    for (let x = 0; x < COLUMNS; x++) {
+      context.shadowColor = '#ffe08a';
+      context.shadowBlur = 12;
+      context.fillStyle = '#ffe08a';
+      context.fillText(row.runes[x], (x + 0.5) * CELL, (row.y + 0.5) * CELL);
+    }
+    context.restore();
+  }
 
   if (!gameOver) {
     const ghostY = active.y + dropDistance(board, active);

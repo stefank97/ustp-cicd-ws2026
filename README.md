@@ -45,6 +45,9 @@ Jeder Stein steht für ein Volk oder Motiv Mittelerdes und wird im Vorschaufenst
 - J: Zwergenstein
 - L: Rohan-Gold
 
+### Line-clear runes animation
+When you clear a line, a glowing runic inscription appears briefly over the cleared row, fading out in 0.7s. Each rune is randomly chosen from a fantasy rune set. The animation is visible in the main game area and does not block gameplay.
+
 ### Hintergrundgrafik
 Das Spielfeld ist nun auf einer stilisierten Pergamentkarte von Mittelerde platziert (SVG-Grafik, keine Fremdassets). Die Karte ist dezent und stört das Spielgeschehen nicht.
 
