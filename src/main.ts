@@ -123,6 +123,10 @@ function hardDrop(): void {
   lockPiece();
 }
 
+// Animation state for line-clear runes
+let runeAnimations: { rows: number[], time: number } | null = null;
+const RUNE_ANIMATION_DURATION = 650; // ms
+
 function lockPiece(): void {
   const result = clearLines(mergePiece(board, active));
   board = result.board;
@@ -130,6 +134,14 @@ function lockPiece(): void {
     score += scoreForLines(result.cleared, level);
     lines += result.cleared;
     level = levelForLines(lines);
+    // Start rune animation for cleared rows
+    const clearedRows: number[] = [];
+    for (let y = 0; y < result.board.length; y++) {
+      if (result.board[y].every(cell => cell === null)) clearedRows.push(y);
+    }
+    if (clearedRows.length > 0) {
+      runeAnimations = { rows: clearedRows, time: performance.now() };
+    }
   }
   updateStats();
   spawnNext();
@@ -226,6 +238,20 @@ function drawBoard(): void {
 
   board.forEach((row, y) => row.forEach((type, x) => { if (type) paintBlock(context, type, x * CELL, y * CELL, CELL); }));
 
+  // Runes animation overlay
+  if (runeAnimations) {
+    const now = performance.now();
+    const elapsed = now - runeAnimations.time;
+    if (elapsed < RUNE_ANIMATION_DURATION) {
+      const alpha = 1 - elapsed / RUNE_ANIMATION_DURATION;
+      for (const row of runeAnimations.rows) {
+        drawRunesRow(context, row, alpha);
+      }
+    } else {
+      runeAnimations = null;
+    }
+  }
+
   if (!gameOver) {
     const ghostY = active.y + dropDistance(board, active);
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
@@ -240,6 +266,27 @@ function drawBoard(): void {
       if (value) paintBlock(context, active.type, (active.x + x) * CELL, (active.y + y) * CELL, CELL);
     }));
   }
+}
+
+// Draw glowing runes across a cleared row
+type DrawCtx = CanvasRenderingContext2D;
+function drawRunesRow(ctx: DrawCtx, row: number, alpha: number) {
+  ctx.save();
+  ctx.globalAlpha = 0.55 * alpha;
+  ctx.font = `bold 22px var(--rune), var(--mono), serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const y = row * CELL + CELL / 2;
+  for (let x = 0; x < COLUMNS; x++) {
+    const px = x * CELL + CELL / 2;
+    // Use a fantasy rune character (UnifrakturCook or fallback)
+    const rune = String.fromCharCode(0x16A0 + ((x + row) % 26)); // Unicode Runic block
+    ctx.shadowColor = '#ffe08a';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = '#ffe08a';
+    ctx.fillText(rune, px, y);
+  }
+  ctx.restore();
 }
 
 import { PIECE_LORE } from './game';
@@ -285,7 +332,9 @@ function render(time: number): void {
   drawBoard();
   drawPreview(holdContext, [held], 1);
   drawPreview(nextContext, upcoming.slice(0, 5), 5);
-  animationFrame = requestAnimationFrame(render);
+  // Keep animating runes overlay if active
+  if (runeAnimations) animationFrame = requestAnimationFrame(render);
+  else animationFrame = requestAnimationFrame(render);
 }
 
 function handleKey(event: KeyboardEvent): void {

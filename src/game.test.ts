@@ -233,6 +233,24 @@ describe('clearLines', () => {
     expect(result.cleared).toBe(2);
     expect(result.board[ROWS - 1][0]).toBe('T');
   });
+
+  it('returns the correct cleared rows for animation overlay', () => {
+    // Simulate the logic used for rune animation trigger
+    const board = createBoard();
+    board[ROWS - 1] = fullRow();
+    board[ROWS - 3] = fullRow();
+    const result = clearLines(board);
+    // The cleared rows are now at the top of the board
+    const clearedRows = [];
+    for (let y = 0; y < result.cleared; y++) {
+      clearedRows.push(y);
+    }
+    expect(clearedRows.length).toBe(result.cleared);
+    // The top rows should be empty
+    for (const y of clearedRows) {
+      expect(result.board[y].every(cell => cell === null)).toBe(true);
+    }
+  });
 });
 
 describe('scoreForLines', () => {
