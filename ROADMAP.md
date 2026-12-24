@@ -8,11 +8,12 @@
 - 2026-12-23: Glowing runes animation overlays cleared lines (line-clear runes) for a fantasy effect.
 
 ## Up Next
-- Epic sound effects (Web Audio API)
+- Epic sound effects (Web Audio API, fantasy style)
 - Level names and progression as a journey through Middle-earth (Shire, Rivendell, Moria, Rohan, Mordor)
 - Special pieces/power-ups (e.g., Ring of Invisibility, Dwarven Hammer)
 - Statistics & Achievements (e.g., "Master of Dwarves")
 - Particle and screen-shake effects for special actions
+- More fantasy text and overlays (e.g., poetic messages for combos)
 - Mobile-optimized controls and layout
 - Animated fantasy overlays for level transitions
 - In-game help/legend with fantasy lore

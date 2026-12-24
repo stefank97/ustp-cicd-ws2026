@@ -48,7 +48,7 @@ Each piece represents a people or motif of Middle-earth and is shown with its na
 ### Background Graphic
 The board sits atop a stylized parchment map of Middle-earth (SVG graphic, no third-party assets). The map is subtle and does not distract from gameplay.
 
-On small screens, use the touch controls. The game features a seven-piece randomizer, ghost piece, hold slot, preview, level progression, and local high score.
+### Line-clear runes animation
+When you clear lines, randomly chosen glowing runes appear briefly over the cleared rows, evoking ancient Middle-earth magic. The animation fades out in 0.7 seconds and does not block gameplay.
 
-### Fantasy Line-Clear Animation
-When you clear lines, glowing runes appear briefly over the cleared rows, evoking ancient Middle-earth magic.
+On small screens, use the touch controls. The game features a seven-piece randomizer, ghost piece, hold slot, preview, level progression, and local high score.

@@ -124,8 +124,14 @@ function hardDrop(): void {
 }
 
 // Animation state for line-clear runes
-let runeAnimations: { rows: number[], time: number } | null = null;
-const RUNE_ANIMATION_DURATION = 650; // ms
+let runeAnimations: { rows: { y: number, runes: string[] }[], time: number } | null = null;
+const RUNE_ANIMATION_DURATION = 700;
+const RUNE_CHARS = [
+  'ᚠ','ᚢ','ᚦ','ᚨ','ᚱ','ᚲ','ᚷ','ᚹ','ᚺ','ᚾ','ᛁ','ᛃ','ᛇ','ᛈ','ᛉ','ᛋ','ᛏ','ᛒ','ᛖ','ᛗ','ᛚ','ᛜ','ᛟ','ᛞ','ᚪ','ᚫ','ᚣ','ᛡ','ᛠ'
+];
+function randomRunes(length: number): string[] {
+  return Array.from({length}, () => RUNE_CHARS[Math.floor(Math.random()*RUNE_CHARS.length)]);
+}
 
 function lockPiece(): void {
   const result = clearLines(mergePiece(board, active));
@@ -134,14 +140,12 @@ function lockPiece(): void {
     score += scoreForLines(result.cleared, level);
     lines += result.cleared;
     level = levelForLines(lines);
-    // Start rune animation for cleared rows
     const clearedRows: number[] = [];
-    for (let y = 0; y < result.board.length; y++) {
-      if (result.board[y].every(cell => cell === null)) clearedRows.push(y);
-    }
-    if (clearedRows.length > 0) {
-      runeAnimations = { rows: clearedRows, time: performance.now() };
-    }
+    for (let y = 0; y < result.cleared; y++) clearedRows.push(y);
+    runeAnimations = {
+      rows: clearedRows.map(y => ({ y, runes: randomRunes(COLUMNS) })),
+      time: performance.now()
+    };
   }
   updateStats();
   spawnNext();
@@ -245,7 +249,7 @@ function drawBoard(): void {
     if (elapsed < RUNE_ANIMATION_DURATION) {
       const alpha = 1 - elapsed / RUNE_ANIMATION_DURATION;
       for (const row of runeAnimations.rows) {
-        drawRunesRow(context, row, alpha);
+        drawRunesRow(context, row.y, alpha, row.runes);
       }
     } else {
       runeAnimations = null;
@@ -270,7 +274,7 @@ function drawBoard(): void {
 
 // Draw glowing runes across a cleared row
 type DrawCtx = CanvasRenderingContext2D;
-function drawRunesRow(ctx: DrawCtx, row: number, alpha: number) {
+function drawRunesRow(ctx: DrawCtx, row: number, alpha: number, runes: string[]) {
   ctx.save();
   ctx.globalAlpha = 0.55 * alpha;
   ctx.font = `bold 22px var(--rune), var(--mono), serif`;
@@ -279,12 +283,10 @@ function drawRunesRow(ctx: DrawCtx, row: number, alpha: number) {
   const y = row * CELL + CELL / 2;
   for (let x = 0; x < COLUMNS; x++) {
     const px = x * CELL + CELL / 2;
-    // Use a fantasy rune character (UnifrakturCook or fallback)
-    const rune = String.fromCharCode(0x16A0 + ((x + row) % 26)); // Unicode Runic block
     ctx.shadowColor = '#ffe08a';
     ctx.shadowBlur = 12;
     ctx.fillStyle = '#ffe08a';
-    ctx.fillText(rune, px, y);
+    ctx.fillText(runes[x], px, y);
   }
   ctx.restore();
 }
