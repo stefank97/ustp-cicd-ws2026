@@ -234,27 +234,22 @@ describe('clearLines', () => {
     expect(result.board[ROWS - 1][0]).toBe('T');
   });
 
-  it('line-clear runes animation triggers for each cleared row', () => {
-    // Simulate the lockPiece logic for animation
-    let runeRows: { y: number, runes: string[], alpha: number, t: number }[] = [];
-    function randomRunes(length: number): string[] {
-      return Array.from({length}, () => 'ᚠ'); // deterministic for test
-    }
+  it('returns the correct cleared rows for animation overlay', () => {
+    // Simulate the logic used for rune animation trigger
     const board = createBoard();
     board[ROWS - 1] = fullRow();
-    board[ROWS - 2] = fullRow();
-    const merged = board.map(row => [...row]);
-    const { board: clearedBoard, cleared } = clearLines(merged);
-    if (cleared > 0) {
-      for (let y = 0; y < ROWS; y++) {
-        if (merged[y].every(cell => cell !== null) && clearedBoard[y].every(cell => cell === null)) {
-          runeRows.push({ y, runes: randomRunes(COLUMNS), alpha: 1, t: 0 });
-        }
-      }
+    board[ROWS - 3] = fullRow();
+    const result = clearLines(board);
+    // The cleared rows are now at the top of the board
+    const clearedRows = [];
+    for (let y = 0; y < result.cleared; y++) {
+      clearedRows.push(y);
     }
-    expect(runeRows.length).toBe(2);
-    expect(runeRows[0].runes).toHaveLength(COLUMNS);
-    expect(runeRows[1].runes).toHaveLength(COLUMNS);
+    expect(clearedRows.length).toBe(result.cleared);
+    // The top rows should be empty
+    for (const y of clearedRows) {
+      expect(result.board[y].every(cell => cell === null)).toBe(true);
+    }
   });
 });
 

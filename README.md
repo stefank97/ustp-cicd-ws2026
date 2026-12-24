@@ -35,20 +35,20 @@ npm run preview
 | Pause / resume | P (or Escape) |
 | Restart after game over | Enter |
 
-### Herr-der-Ringe-Tetrominos
-Jeder Stein steht für ein Volk oder Motiv Mittelerdes und wird im Vorschaufenster mit Namen angezeigt:
-- I: Elbensilber
-- O: Hobbit-Holz
-- T: Zauberer-Amethyst
-- S: Waldläufer-Blatt
-- Z: Ork-Eisen
-- J: Zwergenstein
-- L: Rohan-Gold
+### Lord of the Rings Tetrominoes
+Each piece represents a people or motif of Middle-earth and is shown with its name in the preview:
+- I: Elven Silver
+- O: Hobbit Wood
+- T: Wizard Amethyst
+- S: Ranger Leaf
+- Z: Orc Iron
+- J: Dwarven Stone
+- L: Rohan Gold
+
+### Background Graphic
+The board sits atop a stylized parchment map of Middle-earth (SVG graphic, no third-party assets). The map is subtle and does not distract from gameplay.
 
 ### Line-clear runes animation
-When you clear a line, a glowing runic inscription appears briefly over the cleared row, fading out in 0.7s. Each rune is randomly chosen from a fantasy rune set. The animation is visible in the main game area and does not block gameplay.
+When you clear lines, randomly chosen glowing runes appear briefly over the cleared rows, evoking ancient Middle-earth magic. The animation fades out in 0.7 seconds and does not block gameplay.
 
-### Hintergrundgrafik
-Das Spielfeld ist nun auf einer stilisierten Pergamentkarte von Mittelerde platziert (SVG-Grafik, keine Fremdassets). Die Karte ist dezent und stört das Spielgeschehen nicht.
-
-Auf kleinen Bildschirmen nutze die Touch-Steuerung. Das Spiel bietet einen Sieben-Stein-Randomizer, Ghost-Piece, Hold-Slot, Vorschau, Level-Fortschritt und lokalen Highscore.
+On small screens, use the touch controls. The game features a seven-piece randomizer, ghost piece, hold slot, preview, level progression, and local high score.

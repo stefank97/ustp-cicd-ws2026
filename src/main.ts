@@ -123,8 +123,9 @@ function hardDrop(): void {
   lockPiece();
 }
 
-// --- Runic Animation ---
-const runeRows: { y: number, runes: string[], alpha: number, t: number }[] = [];
+// Animation state for line-clear runes
+let runeAnimations: { rows: { y: number, runes: string[] }[], time: number } | null = null;
+const RUNE_ANIMATION_DURATION = 700;
 const RUNE_CHARS = [
   'ᚠ','ᚢ','ᚦ','ᚨ','ᚱ','ᚲ','ᚷ','ᚹ','ᚺ','ᚾ','ᛁ','ᛃ','ᛇ','ᛈ','ᛉ','ᛋ','ᛏ','ᛒ','ᛖ','ᛗ','ᛚ','ᛜ','ᛟ','ᛞ','ᚪ','ᚫ','ᚣ','ᛡ','ᛠ'
 ];
@@ -133,26 +134,19 @@ function randomRunes(length: number): string[] {
 }
 
 function lockPiece(): void {
-  const merged = mergePiece(board, active);
-  const { board: clearedBoard, cleared } = clearLines(merged);
-  // Detect cleared rows for animation
-  if (cleared > 0) {
-    for (let y = 0; y < ROWS; y++) {
-      // If row was full in merged but is now empty in clearedBoard, animate
-      if (merged[y].every(cell => cell !== null) && clearedBoard[y].every(cell => cell === null)) {
-        runeRows.push({
-          y,
-          runes: randomRunes(COLUMNS),
-          alpha: 1,
-          t: 0
-        });
-      }
-    }
-    score += scoreForLines(cleared, level);
-    lines += cleared;
+  const result = clearLines(mergePiece(board, active));
+  board = result.board;
+  if (result.cleared > 0) {
+    score += scoreForLines(result.cleared, level);
+    lines += result.cleared;
     level = levelForLines(lines);
+    const clearedRows: number[] = [];
+    for (let y = 0; y < result.cleared; y++) clearedRows.push(y);
+    runeAnimations = {
+      rows: clearedRows.map(y => ({ y, runes: randomRunes(COLUMNS) })),
+      time: performance.now()
+    };
   }
-  board = clearedBoard;
   updateStats();
   spawnNext();
 }
@@ -248,24 +242,18 @@ function drawBoard(): void {
 
   board.forEach((row, y) => row.forEach((type, x) => { if (type) paintBlock(context, type, x * CELL, y * CELL, CELL); }));
 
-  // --- Runic Animation ---
-  for (let i = runeRows.length - 1; i >= 0; i--) {
-    const row = runeRows[i];
-    row.t += 1/60;
-    row.alpha = Math.max(0, 1 - row.t / 0.7);
-    if (row.alpha <= 0) { runeRows.splice(i, 1); continue; }
-    context.save();
-    context.globalAlpha = row.alpha;
-    context.font = 'bold 23px UnifrakturCook, serif';
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    for (let x = 0; x < COLUMNS; x++) {
-      context.shadowColor = '#ffe08a';
-      context.shadowBlur = 12;
-      context.fillStyle = '#ffe08a';
-      context.fillText(row.runes[x], (x + 0.5) * CELL, (row.y + 0.5) * CELL);
+  // Runes animation overlay
+  if (runeAnimations) {
+    const now = performance.now();
+    const elapsed = now - runeAnimations.time;
+    if (elapsed < RUNE_ANIMATION_DURATION) {
+      const alpha = 1 - elapsed / RUNE_ANIMATION_DURATION;
+      for (const row of runeAnimations.rows) {
+        drawRunesRow(context, row.y, alpha, row.runes);
+      }
+    } else {
+      runeAnimations = null;
     }
-    context.restore();
   }
 
   if (!gameOver) {
@@ -282,6 +270,25 @@ function drawBoard(): void {
       if (value) paintBlock(context, active.type, (active.x + x) * CELL, (active.y + y) * CELL, CELL);
     }));
   }
+}
+
+// Draw glowing runes across a cleared row
+type DrawCtx = CanvasRenderingContext2D;
+function drawRunesRow(ctx: DrawCtx, row: number, alpha: number, runes: string[]) {
+  ctx.save();
+  ctx.globalAlpha = 0.55 * alpha;
+  ctx.font = `bold 22px var(--rune), var(--mono), serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const y = row * CELL + CELL / 2;
+  for (let x = 0; x < COLUMNS; x++) {
+    const px = x * CELL + CELL / 2;
+    ctx.shadowColor = '#ffe08a';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = '#ffe08a';
+    ctx.fillText(runes[x], px, y);
+  }
+  ctx.restore();
 }
 
 import { PIECE_LORE } from './game';
@@ -327,7 +334,9 @@ function render(time: number): void {
   drawBoard();
   drawPreview(holdContext, [held], 1);
   drawPreview(nextContext, upcoming.slice(0, 5), 5);
-  animationFrame = requestAnimationFrame(render);
+  // Keep animating runes overlay if active
+  if (runeAnimations) animationFrame = requestAnimationFrame(render);
+  else animationFrame = requestAnimationFrame(render);
 }
 
 function handleKey(event: KeyboardEvent): void {
