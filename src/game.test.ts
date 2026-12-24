@@ -233,6 +233,29 @@ describe('clearLines', () => {
     expect(result.cleared).toBe(2);
     expect(result.board[ROWS - 1][0]).toBe('T');
   });
+
+  it('line-clear runes animation triggers for each cleared row', () => {
+    // Simulate the lockPiece logic for animation
+    let runeRows: { y: number, runes: string[], alpha: number, t: number }[] = [];
+    function randomRunes(length: number): string[] {
+      return Array.from({length}, () => 'ᚠ'); // deterministic for test
+    }
+    const board = createBoard();
+    board[ROWS - 1] = fullRow();
+    board[ROWS - 2] = fullRow();
+    const merged = board.map(row => [...row]);
+    const { board: clearedBoard, cleared } = clearLines(merged);
+    if (cleared > 0) {
+      for (let y = 0; y < ROWS; y++) {
+        if (merged[y].every(cell => cell !== null) && clearedBoard[y].every(cell => cell === null)) {
+          runeRows.push({ y, runes: randomRunes(COLUMNS), alpha: 1, t: 0 });
+        }
+      }
+    }
+    expect(runeRows.length).toBe(2);
+    expect(runeRows[0].runes).toHaveLength(COLUMNS);
+    expect(runeRows[1].runes).toHaveLength(COLUMNS);
+  });
 });
 
 describe('scoreForLines', () => {
