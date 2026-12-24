@@ -8,6 +8,88 @@ import {
 
 const CELL = 30;
 
+// --- Fantasy Sound System (Web Audio API, all code, no assets) ---
+class Sound {
+  private ctx: AudioContext;
+  private muted = false;
+  constructor() {
+    this.ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+  }
+  play(type: keyof typeof SOUNDS) {
+    if (this.muted) return;
+    const now = this.ctx.currentTime;
+    SOUNDS[type](this.ctx, now);
+  }
+  toggleMute() {
+    this.muted = !this.muted;
+    return this.muted;
+  }
+  isMuted() { return this.muted; }
+}
+
+// Fantasy sound palette: each is a synth function
+const SOUNDS = {
+  move(ctx: AudioContext, t: number) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.value = 340;
+    g.gain.value = 0.07;
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + 0.07);
+  },
+  rotate(ctx: AudioContext, t: number) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 520;
+    g.gain.value = 0.09;
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.frequency.linearRampToValueAtTime(660, t + 0.09); o.stop(t + 0.11);
+  },
+  drop(ctx: AudioContext, t: number) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'square';
+    o.frequency.value = 180;
+    g.gain.value = 0.13;
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.frequency.linearRampToValueAtTime(90, t + 0.13); o.stop(t + 0.15);
+  },
+  clear(ctx: AudioContext, t: number) {
+    for (let i = 0; i < 3; i++) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.value = 420 + i * 60;
+      g.gain.value = 0.11 - i * 0.03;
+      o.connect(g).connect(ctx.destination);
+      o.start(t + i * 0.04); o.stop(t + i * 0.09);
+    }
+  },
+  hold(ctx: AudioContext, t: number) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.value = 260;
+    g.gain.value = 0.09;
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.frequency.linearRampToValueAtTime(180, t + 0.13); o.stop(t + 0.15);
+  },
+  gameover(ctx: AudioContext, t: number) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.value = 110;
+    g.gain.value = 0.13;
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.frequency.linearRampToValueAtTime(60, t + 0.5); g.gain.linearRampToValueAtTime(0, t + 0.5); o.stop(t + 0.5);
+  },
+};
+const sound = new Sound();
+
+// --- End Fantasy Sound System ---
+
 // Herr der Ringe: Farben passend zu den Motiven
 const COLORS: Record<PieceType, [string, string]> = {
   I: ['#d6e7ef', '#b7c9d6'], // Elbensilber: silbrig-blau
@@ -89,7 +171,10 @@ function spawnNext(): void {
 function rotateActive(): void {
   if (paused || gameOver) return;
   const rotated = rotateWithKicks(board, active);
-  if (rotated) active = rotated;
+  if (rotated) {
+    active = rotated;
+    sound.play('rotate');
+  }
 }
 
 function move(dx: number, dy: number): boolean {
@@ -97,6 +182,7 @@ function move(dx: number, dy: number): boolean {
   active.x += dx;
   active.y += dy;
   if (dy > 0) score += 1;
+  sound.play('move');
   return true;
 }
 
@@ -113,6 +199,7 @@ function holdPiece(): void {
   }
   canHold = false;
   holdStatus.textContent = 'HOLD USED';
+  sound.play('hold');
 }
 
 function hardDrop(): void {
@@ -120,6 +207,7 @@ function hardDrop(): void {
   const distance = dropDistance(board, active);
   active.y += distance;
   score += distance * 2;
+  sound.play('drop');
   lockPiece();
 }
 
@@ -146,6 +234,7 @@ function lockPiece(): void {
       rows: clearedRows.map(y => ({ y, runes: randomRunes(COLUMNS) })),
       time: performance.now()
     };
+    sound.play('clear');
   }
   updateStats();
   spawnNext();
@@ -155,6 +244,7 @@ function finishGame(): void {
   gameOver = true;
   best = Math.max(best, score);
   try { localStorage.setItem('vector-blocks-best', String(best)); } catch { /* Storage can be unavailable in private browsing. */ }
+  sound.play('gameover');
   showOverlay('REISE BEENDET', 'Die Gemeinschaft ruht.', 'Doch das Abenteuer geht weiter. Wage einen neuen Versuch!', 'NOCHMALS WAGEN', restart);
   updateStats();
 }
@@ -365,6 +455,16 @@ document.querySelector('[data-action="down"]')?.addEventListener('click', () => 
 document.querySelector('[data-action="rotate"]')?.addEventListener('click', rotateActive);
 document.querySelector('[data-action="drop"]')?.addEventListener('click', hardDrop);
 document.querySelector('[data-action="hold"]')?.addEventListener('click', holdPiece);
+
+// Mute button logic
+const muteButton = document.querySelector<HTMLButtonElement>('#mute-button');
+if (muteButton) {
+  muteButton.onclick = () => {
+    const muted = sound.toggleMute();
+    muteButton.textContent = muted ? '🔇 Unmute' : '🔊 Mute';
+  };
+  muteButton.textContent = sound.isMuted() ? '🔇 Unmute' : '🔊 Mute';
+}
 
 updateStats();
 fillUpcoming();
