@@ -107,8 +107,22 @@ export function scoreForLines(cleared: number, level: number): number {
   return (LINE_REWARDS[cleared] ?? 800) * level;
 }
 
+// Middle-earth journey levels
+export const JOURNEY_LEVELS = [
+  { name: 'The Shire', color: '#e7e2b7', accent: '#b6c96b' },
+  { name: 'Rivendell', color: '#cbe3e7', accent: '#7fc7c7' },
+  { name: 'Moria', color: '#bdbdbd', accent: '#6e6e6e' },
+  { name: 'Rohan', color: '#f7e6b1', accent: '#d1b85a' },
+  { name: 'Mordor', color: '#2d2323', accent: '#b84c3a' },
+];
+
 export function levelForLines(lines: number): number {
   return Math.floor(lines / 10) + 1;
+}
+
+export function journeyLevel(level: number) {
+  const idx = (level - 1) % JOURNEY_LEVELS.length;
+  return JOURNEY_LEVELS[idx];
 }
 
 /** Milliseconds between automatic drops; gets faster with each level. */

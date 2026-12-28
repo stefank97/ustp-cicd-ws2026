@@ -3,7 +3,7 @@ import {
   COLUMNS, ROWS, SHAPES, PIECE_TYPES,
   type Board, type PieceType,
   createBoard, shuffle, createPiece, rotate, collision, rotateWithKicks, dropDistance,
-  mergePiece, clearLines, scoreForLines, levelForLines, dropInterval,
+  mergePiece, clearLines, scoreForLines, levelForLines, dropInterval, journeyLevel, JOURNEY_LEVELS
 } from './game';
 
 function fullRow(type: PieceType = 'I'): (PieceType | null)[] {
@@ -277,6 +277,30 @@ describe('levelForLines', () => {
     expect(levelForLines(9)).toBe(1);
     expect(levelForLines(10)).toBe(2);
     expect(levelForLines(25)).toBe(3);
+  });
+});
+
+describe('journeyLevel', () => {
+  it('cycles through Middle-earth locations', () => {
+    for (let i = 1; i <= 10; i++) {
+      const journey = journeyLevel(i);
+      expect(journey).toHaveProperty('name');
+      expect(journey).toHaveProperty('color');
+      expect(journey).toHaveProperty('accent');
+      expect(typeof journey.name).toBe('string');
+    }
+    expect(journeyLevel(1).name).toBe('The Shire');
+    expect(journeyLevel(2).name).toBe('Rivendell');
+    expect(journeyLevel(3).name).toBe('Moria');
+    expect(journeyLevel(4).name).toBe('Rohan');
+    expect(journeyLevel(5).name).toBe('Mordor');
+    expect(journeyLevel(6).name).toBe('The Shire');
+  });
+
+  it('matches JOURNEY_LEVELS order', () => {
+    for (let i = 0; i < JOURNEY_LEVELS.length; i++) {
+      expect(journeyLevel(i + 1).name).toBe(JOURNEY_LEVELS[i].name);
+    }
   });
 });
 

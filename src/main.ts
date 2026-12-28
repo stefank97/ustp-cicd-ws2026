@@ -3,7 +3,7 @@ import {
   COLUMNS, ROWS, SHAPES, PIECE_TYPES,
   type PieceType, type Piece,
   createBoard, shuffle, createPiece, collision as hasCollision, rotateWithKicks, dropDistance,
-  mergePiece, clearLines, scoreForLines, levelForLines, dropInterval,
+  mergePiece, clearLines, scoreForLines, levelForLines, dropInterval, journeyLevel
 } from './game';
 
 const CELL = 30;
@@ -126,6 +126,7 @@ const bestElement = getElement<HTMLElement>('#best');
 const levelElement = getElement<HTMLElement>('#level');
 const linesElement = getElement<HTMLElement>('#lines');
 const holdStatus = getElement<HTMLElement>('#hold-status');
+const levelNameElement = document.querySelector<HTMLElement>('#level-name');
 
 const context = get2dContext(gameCanvas);
 const holdContext = get2dContext(holdCanvas);
@@ -263,6 +264,11 @@ function updateStats(): void {
   bestElement.textContent = String(best).padStart(6, '0');
   levelElement.textContent = String(level).padStart(2, '0');
   linesElement.textContent = String(lines).padStart(2, '0');
+  if (levelNameElement) {
+    const journey = journeyLevel(level);
+    levelNameElement.textContent = journey.name;
+    levelNameElement.style.color = journey.accent;
+  }
 }
 
 function showOverlay(kicker: string, title: string, copy: string, buttonText: string, action: () => void): void {
@@ -273,6 +279,11 @@ function showOverlay(kicker: string, title: string, copy: string, buttonText: st
   overlayButton.onclick = action;
   overlay.hidden = false;
   overlayTitle.style.fontFamily = "var(--rune), var(--mono), serif";
+  // Show journey location in overlay kicker if in-game
+  if (!gameOver && !paused && levelNameElement) {
+    overlayKicker.textContent = journeyLevel(level).name;
+    overlayKicker.style.color = journeyLevel(level).accent;
+  }
 }
 
 function togglePause(): void {

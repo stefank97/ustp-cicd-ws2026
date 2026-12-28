@@ -35,6 +35,9 @@ npm run preview
 | Pause / resume | P (or Escape) |
 | Restart after game over | Enter |
 
+### Middle-earth Level Journey
+Each level represents a location in Middle-earth. As you clear lines, you travel from The Shire → Rivendell → Moria → Rohan → Mordor, with each location having its own color accent. The current location is shown in the level panel.
+
 ### Lord of the Rings Tetrominoes
 Each piece represents a people or motif of Middle-earth and is shown with its name in the preview:
 - I: Elven Silver
