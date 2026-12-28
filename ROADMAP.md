@@ -7,8 +7,10 @@
 - 2026-12-18: Background graphic in the style of an old Middle-earth map added (SVG parchment with runes and "Middle-earth" lettering).
 - 2026-12-23: Glowing runes animation overlays cleared lines (line-clear runes) for a fantasy effect.
 
+## Implemented
+- 2026-12-28: Middle-earth journey levels — Each level now represents a location in Middle-earth (The Shire, Rivendell, Moria, Rohan, Mordor). The current location is shown in the level panel and overlays, with color accents. Progression cycles through these locations as you advance.
+
 ## Up Next
-- Level names and progression as a journey through Middle-earth (Shire, Rivendell, Moria, Rohan, Mordor)
 - Special pieces/power-ups (e.g., Ring of Invisibility, Dwarven Hammer)
 - Statistics & Achievements (e.g., "Master of Dwarves")
 - Particle and screen-shake effects for special actions
